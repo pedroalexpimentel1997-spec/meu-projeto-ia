@@ -5,7 +5,7 @@ MODELO_BASE = "Qwen/Qwen3.5-2B"
 def preparar_modelo():
     model, tokenizer = FastVisionModel.from_pretrained(
         MODELO_BASE,
-        load_in_4bit=True,
+        load_in_4bit=False,
     )
     model = FastVisionModel.get_peft_model(
         model,
@@ -22,4 +22,5 @@ def preparar_modelo():
     return model, tokenizer
 
 if __name__ == "__main__":
-    print("Pronto para rodar na nuvem:", MODELO_BASE)
+    model, tokenizer = preparar_modelo()
+    print("Modelo carregado na nuvem:", MODELO_BASE)
